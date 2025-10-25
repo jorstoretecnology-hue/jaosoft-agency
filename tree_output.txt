@@ -1,0 +1,227 @@
+﻿Listado de rutas de carpetas para el volumen Games
+El número de serie del volumen es 02DDF608 82EB:DB98
+E:\JAOSOFT-AGENCY
+|   tree.ps1
+|   tree_output.txt
+|   
++---jaosoft_warp_lite_pro
+|   |   .env.example
+|   |   .gitignore
+|   |   cli_clean.py
+|   |   cly.py
+|   |   jaosoft_enhancement_prompt.md
+|   |   main.py
+|   |   Makefile
+|   |   pricing-calculator.py
+|   |   PRODUCT-TYPES.md
+|   |   README.md
+|   |   README.txt
+|   |   requirements.txt
+|   |   ROADMAP.md
+|   |   SDLC-FLOW.md
+|   |   setup.sh
+|   |   USER_STORIES.md
+|   |   __init__.py
+|   |   
+|   +---agents
+|   |   |   analyze_requirements.py
+|   |   |   backend-express.py
+|   |   |   backend-firebase.py
+|   |   |   backend-nodejs.py
+|   |   |   backend-supabase.py
+|   |   |   context_analyzer_es.py
+|   |   |   enhanced_analyze_requirements.py
+|   |   |   frontend-gen.py
+|   |   |   generate_backend.py
+|   |   |   generate_docs.py
+|   |   |   generate_frontend.py
+|   |   |   industry_detector_es.py
+|   |   |   landing-page-gen.py
+|   |   |   marketer.py
+|   |   |   project-manager.py
+|   |   |   qa.py
+|   |   |   regional_synonyms_es.py
+|   |   |   requirements_generator.py
+|   |   |   saas-generator.py
+|   |   |   structure_generator.py
+|   |   |   summarizer.py
+|   |   |   tasks.md
+|   |   |   __init__.py
+|   |   |   
+|   |   \---__pycache__
+|   |           requirements_generator.cpython-313.pyc
+|   |           __init__.cpython-313.pyc
+|   |           
+|   +---docs
+|   |       ADR.md
+|   |       bmat-canvas.md
+|   |       epics.md
+|   |       PRD.md
+|   |       TRD.md
+|   |       
+|   +---knowledge
+|   |   \---checkpoints
+|   |           checkpoint1-requirements.md
+|   |           checkpoint2-design.md
+|   |           checkpoint3-code.md
+|   |           checkpoint4-final.md
+|   |           
+|   +---outputs
+|   +---scripts
+|   |       deploy-vercel.sh
+|   |       env-setup.md
+|   |       setup-supabase.sh
+|   |       
+|   +---templates
+|   |   +---backend
+|   |   |   +---express
+|   |   |   +---firebase
+|   |   |   |       index.js
+|   |   |   |       package.json
+|   |   |   |       
+|   |   |   +---nodejs
+|   |   |   \---supabase
+|   |   |           server.js
+|   |   |           
+|   |   +---custom
+|   |   |   \---generic
+|   |   |       +---docs
+|   |   |       |   |   API_DOCS.md
+|   |   |       |   |   DEPLOYMENT.md
+|   |   |       |   |   PRD.md
+|   |   |       |   |   USER_MANUAL.md
+|   |   |       |   |   USER_STORIES.md
+|   |   |       |   |   
+|   |   |       |   \---es
+|   |   |       \---frontend
+|   |   |           \---backend
+|   |   +---frontend
+|   |   |   |   vue-base
+|   |   |   |   
+|   |   |   +---angular
+|   |   |   +---nextjs
+|   |   |   +---react
+|   |   |   |       package.json
+|   |   |   |       
+|   |   |   +---svelte
+|   |   |   +---vanilla
+|   |   |   |       index.html
+|   |   |   |       
+|   |   |   \---vue
+|   |   |       |   App.vue
+|   |   |       |   main.js
+|   |   |       |   package.json
+|   |   |       |   tailwind.config.js
+|   |   |       |   vite.config.mjs
+|   |   |       |   
+|   |   |       +---components
+|   |   |       |       Dashboard.vue
+|   |   |       |       sidebar.vue
+|   |   |       |       
+|   |   |       +---public
+|   |   |       |       index.html
+|   |   |       |       
+|   |   |       +---router
+|   |   |       |       index.js
+|   |   |       |       
+|   |   |       \---src
+|   |   |           \---assets
+|   |   |                   main.css
+|   |   |                   
+|   |   +---landing
+|   |   |   \---generic
+|   |   |           index.html
+|   |   |           style.css
+|   |   |           
+|   |   +---pwa
+|   |   |   |   package.json
+|   |   |   |   vite.config.js
+|   |   |   |   
+|   |   |   \---generic
+|   |   |       +---backend
+|   |   |       |   |   .env.example
+|   |   |       |   |   
+|   |   |       |   \---supabase
+|   |   |       |       +---functions
+|   |   |       |       |       on-update.js
+|   |   |       |       |       
+|   |   |       |       \---migrations
+|   |   |       |               1_pwa_schema.sql
+|   |   |       |               
+|   |   |       +---docs
+|   |   |       |       ADR-md
+|   |   |       |       API_DOCS.md
+|   |   |       |       DEPLOYMENT.md
+|   |   |       |       PRD.md
+|   |   |       |       USER_MANUAL.md
+|   |   |       |       USER_STORIES.md
+|   |   |       |       
+|   |   |       \---frontend
+|   |   |           +---public
+|   |   |           |       manifest.json
+|   |   |           |       service-worker.js
+|   |   |           |       
+|   |   |           \---src
+|   |   |               |   App.vue
+|   |   |               |   main.js
+|   |   |               |   
+|   |   |               +---assets
+|   |   |               +---composables
+|   |   |               |       useOfflineSync.js
+|   |   |               |       
+|   |   |               \---plugins
+|   |   |                       pwa.js
+|   |   |                       
+|   |   \---saas
+|   |       +---crm
+|   |       |   +---Backend
+|   |       |   |   |   .env.example
+|   |       |   |   |   
+|   |       |   |   \---supabase
+|   |       |   |       |   config.toml
+|   |       |   |       |   
+|   |       |   |       +---functions
+|   |       |   |       |       notify-new-appointment.js
+|   |       |   |       |       
+|   |       |   |       \---migrations
+|   |       |   |               1_init.sql
+|   |       |   |               
+|   |       |   \---frontend
+|   |       |       |   package.json
+|   |       |       |   vite.config.js
+|   |       |       |   
+|   |       |       +---public
+|   |       |       |       manifest.json
+|   |       |       |       
+|   |       |       \---src
+|   |       |           |   App.vue
+|   |       |           |   main.js
+|   |       |           |   
+|   |       |           +---assets
+|   |       |           +---components
+|   |       |           |       Dashboard.vue
+|   |       |           |       Leads.vue
+|   |       |           |       Properties.vue
+|   |       |           |       Sidebar.vue
+|   |       |           |       
+|   |       |           \---router
+|   |       |                   index.js
+|   |       |                   
+|   |       \---docs
+|   |               API_DOCS.md
+|   |               DEPLOYMENT.md
+|   |               PRD.md
+|   |               USER_MANUAL.md
+|   |               USER_STORIES.md
+|   |               
+|   +---venv
+| 
+\---outputs
+    +---bookingestilista
+    |       PRD.md
+    |       tasks.md
+    |       
+    \---demo_project
+            PRD.md
+            tasks.md
+            

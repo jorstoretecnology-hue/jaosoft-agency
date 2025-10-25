@@ -1,0 +1,87 @@
+<template>
+  <div
+    class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8"
+  >
+    <div class="max-w-md w-full space-y-8 text-center">
+      <div>
+        <div class="text-6xl mb-4 text-red-500">
+          <svg
+            class="mx-auto h-24 w-24 text-red-500"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              vector-effect="non-scaling-stroke"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"
+            />
+          </svg>
+        </div>
+        <h2 class="text-3xl font-extrabold text-gray-900">
+          Acceso Restringido
+        </h2>
+        <p class="mt-2 text-sm text-gray-600">
+          No tienes permisos suficientes para acceder a este módulo.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">
+          Información de Acceso
+        </h3>
+        <div class="space-y-3 text-sm text-gray-700">
+          <p>Este módulo requiere permisos especiales para su acceso.</p>
+          <p>
+            Si crees que deberías tener acceso, contacta al administrador del
+            sistema.
+          </p>
+        </div>
+
+        <div class="mt-6 space-y-3">
+          <button
+            @click="goHome"
+            class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500"
+          >
+            Ir al Inicio
+          </button>
+          <button
+            @click="goLogin"
+            class="w-full flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500"
+          >
+            Cambiar de Usuario
+          </button>
+        </div>
+      </div>
+
+      <div class="text-sm text-gray-500">
+        <p>¿Necesitas ayuda? Contacta al soporte técnico.</p>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { useRouter } from "vue-router";
+import { useAuthService } from "../services/authService";
+
+const router = useRouter();
+const { getRole } = useAuthService();
+
+// Ir al inicio
+const goHome = () => {
+  router.push("/");
+};
+
+// Ir al login para cambiar de usuario/rol
+const goLogin = () => {
+  router.push("/login");
+};
+</script>
+
+<style scoped>
+/* Estilos específicos para acceso restringido */
+</style>
