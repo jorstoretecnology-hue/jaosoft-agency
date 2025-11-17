@@ -163,7 +163,7 @@
           {{ recommendation }}
           <button
             v-if="recommendedFrontend && recommendedBackend"
-            @click="applyRecommendation"
+            @click="applyRecommendationLocal"
             type="button"
             class="ml-2 px-3 py-1 text-xs font-semibold text-blue-700 bg-blue-200 rounded-md hover:bg-blue-300"
           >
@@ -221,11 +221,11 @@
 
       <!-- Dynamic Feedback Message -->
       <div
-        v-if="status !== 'idle'"
+        v-if="status !== STATUS.IDLE"
         class="mt-4 text-center p-3 rounded-lg"
         :class="{
-          'bg-green-100 text-green-800': status === 'success',
-          'bg-red-100 text-red-800': status === 'error',
+          'bg-green-100 text-green-800': status === STATUS.SUCCESS,
+          'bg-red-100 text-red-800': status === STATUS.ERROR,
         }"
       >
         {{ message }}
@@ -259,13 +259,27 @@ const backendFramework = ref("");
 
 // Estados de UI y feedback
 const isLoading = ref(false);
-const status = ref("idle"); // idle, loading, success, error
+
+// Constantes de estado para evitar inconsistencias
+const STATUS = {
+  IDLE: "idle",
+  LOADING: "loading",
+  SUCCESS: "success",
+  ERROR: "error",
+};
+
+const status = ref(STATUS.IDLE);
 const message = ref("");
 
 // Usar composables
 const { apiStatus, checkApiStatus } = useApiStatus();
-const { recommendation, updateRecommendation, applyRecommendation } =
-  useRecommendationSystem();
+const {
+  recommendation,
+  recommendedFrontend,
+  recommendedBackend,
+  updateRecommendation,
+  applyRecommendation,
+} = useRecommendationSystem();
 const {
   isCompatible,
   compatibilityWarning,
@@ -298,8 +312,31 @@ const isFormValid = computed(() => {
     formSpecificValid = false;
   }
 
-  return baseValid && formSpecificValid && isCompatible.value; // Incluir compatibilidad
+  // No incluir compatibilidad en la validación del formulario
+  return baseValid && formSpecificValid;
 });
+
+// Función local para aplicar recomendación
+const applyRecommendationLocal = () => {
+  const result = applyRecommendation(frontendFramework, backendFramework);
+  if (result) {
+    // Actualizar validación después de aplicar la recomendación
+    checkCompatibility(frontendFramework.value, backendFramework.value);
+  }
+};
+
+// Función para limpiar el formulario
+const resetForm = () => {
+  projectName.value = "";
+  projectType.value = "";
+  industry.value = "";
+  features.value = "";
+  modules.value = "";
+  frontendFramework.value = "";
+  backendFramework.value = "";
+  status.value = STATUS.IDLE;
+  message.value = "";
+};
 
 // Observar cambios en los campos para generar recomendaciones y verificar compatibilidad
 watch(
@@ -332,17 +369,20 @@ watch(
 const generateProject = async () => {
   if (!isFormValid.value) {
     message.value = "Por favor, rellena todos los campos requeridos.";
-    status.value = "error";
-    return;
-  }
-  if (!isCompatible.value) {
-    message.value = compatibilityWarning.value; // Usar compatibilityWarning
-    status.value = "error";
+    status.value = STATUS.ERROR;
     return;
   }
 
+  // Si hay warning de compatibilidad, pedir confirmación
+  if (compatibilityWarning.value) {
+    const confirmed = confirm(
+      `${compatibilityWarning.value}\n\n¿Deseas continuar de todas formas?`
+    );
+    if (!confirmed) return;
+  }
+
   isLoading.value = true;
-  status.value = "cargando";
+  status.value = STATUS.LOADING;
   message.value = "";
 
   const projectData = {
@@ -365,15 +405,20 @@ const generateProject = async () => {
     const response = await apiService.generateProject(projectData);
 
     if (response.success) {
-      status.value = "success";
+      status.value = STATUS.SUCCESS;
       message.value = `¡Proyecto '${response.project_name}' generado con éxito! Ruta: ${response.output_path}`;
+
+      // Limpiar formulario después de 3 segundos
+      setTimeout(() => {
+        resetForm();
+      }, 3000);
     } else {
-      status.value = "error";
+      status.value = STATUS.ERROR;
       message.value =
         response.error || "Hubo un problema al generar el proyecto.";
     }
   } catch (error) {
-    status.value = "error";
+    status.value = STATUS.ERROR;
 
     // Proporcionar mensajes de error más específicos
     if (error.message.includes("No se pudo conectar con el servidor")) {

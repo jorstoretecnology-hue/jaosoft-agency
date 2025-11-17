@@ -15,6 +15,8 @@ import ClientJourneySimulation from "../views/ClientJourneySimulation.vue";
 import JaosoftDashboard from "../views/JaosoftDashboard.vue";
 import JaosoftUsers from "../views/JaosoftUsers.vue";
 import JaosoftConfig from "../views/JaosoftConfig.vue";
+import JaosoftAudit from "../views/JaosoftAudit.vue";
+import JaosoftMonitor from "../views/JaosoftMonitor.vue";
 
 // Definir rutas
 const routes = [
@@ -109,6 +111,26 @@ const routes = [
     component: JaosoftConfig,
     meta: {
       title: "Configuración del Sistema - JaoSoft Agency v3.0",
+      requiresAuth: true,
+      requiredRole: "admin", // Solo admin puede acceder
+    },
+  },
+  {
+    path: "/audit",
+    name: "JaosoftAudit",
+    component: JaosoftAudit,
+    meta: {
+      title: "Auditoría de Calidad - JaoSoft Agency v3.0",
+      requiresAuth: true,
+      requiredRole: "admin", // Solo admin puede acceder
+    },
+  },
+  {
+    path: "/monitor",
+    name: "JaosoftMonitor",
+    component: JaosoftMonitor,
+    meta: {
+      title: "Monitoreo Predictivo - JaoSoft Agency v3.0",
       requiresAuth: true,
       requiredRole: "admin", // Solo admin puede acceder
     },

@@ -1,0 +1,86 @@
+version: '3.8'
+
+services:
+  # Backend FastAPI
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend
+    container_name: jaosoft-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/postgres
+      - SUPABASE_URL=${SUPABASE_URL:-http://supabase:54321}
+      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./outputs:/app/outputs
+      - ./jaosoft_warp_lite_pro:/app/jaosoft_warp_lite_pro
+    depends_on:
+      - db
+    networks:
+      - jaosoft-network
+    restart: unless-stopped
+    command: uvicorn jaosoft_warp_lite_pro.api.main_api:app --host 0.0.0.0 --port 8000
+
+  # Frontend Vue.js
+  frontend:
+    image: node:20-alpine
+    container_name: jaosoft-frontend
+    working_dir: /app
+    ports:
+      - "5174:5174"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - jaosoft-network
+    restart: unless-stopped
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5174"
+
+  # Base de datos PostgreSQL (para desarrollo)
+  db:
+    image: postgres:15-alpine
+    container_name: jaosoft-db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts:/docker-entrypoint-initdb.d
+    networks:
+      - jaosoft-network
+    restart: unless-stopped
+
+  # Supabase Local (opcional, si quieres usar Supabase en Docker)
+  supabase:
+    image: supabase/postgres:17.6.1.043
+    container_name: jaosoft-supabase
+    environment:
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=postgres
+    ports:
+      - "54322:5432"
+    volumes:
+      - supabase_data:/var/lib/postgresql/data
+    networks:
+      - jaosoft-network
+    restart: unless-stopped
+    profiles:
+      - supabase
+
+volumes:
+  postgres_data:
+  supabase_data:
+
+networks:
+  jaosoft-network:
+    driver: bridge
+

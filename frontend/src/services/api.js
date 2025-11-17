@@ -1,5 +1,6 @@
 // API service for JaoSoft Agency
-const API_BASE_URL = "http://localhost:8000";
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
 
 export const apiService = {
   async ping() {
@@ -67,7 +68,7 @@ export const apiService = {
         error.message.includes("NetworkError")
       ) {
         throw new Error(
-          "No se pudo conectar con el servidor. Verifica que el backend esté corriendo en http://localhost:8000"
+          `No se pudo conectar con el servidor. Verifica que el backend esté disponible en ${API_BASE_URL}`
         );
       }
       throw error;
@@ -251,4 +252,12 @@ export const apiService = {
     }
   },
 };
+
+
+
+
+
+
+
+
 

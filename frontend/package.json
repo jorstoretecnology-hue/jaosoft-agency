@@ -9,18 +9,27 @@
     "preview": "vite preview",
     "test": "vitest",
     "test:ui": "vitest --ui",
-    "test:run": "vitest run"
+    "test:run": "vitest run",
+    "lint": "eslint src --ext .js,.vue",
+    "lint:fix": "eslint src --ext .js,.vue --fix",
+    "quality": "npm run lint && npm run test:run",
+    "quality:full": "npm run lint:fix && npm run test:run"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.1.14",
+    "chart.js": "^4.4.0",
     "mermaid": "^11.12.0",
     "vue": "^3.5.22",
+    "vue-chartjs": "^5.2.0",
     "vue-router": "^4.6.2"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.1",
     "@vue/test-utils": "^2.4.6",
+    "@vue/eslint-config-prettier": "^10.1.1",
     "autoprefixer": "^10.4.21",
+    "eslint": "^9.15.0",
+    "eslint-plugin-vue": "^9.31.0",
     "jsdom": "^25.0.1",
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.14",

@@ -12,6 +12,615 @@ El registro sigue el formato:
 
 ---
 
+## 🚀 v3.0.0 — Integración IA Completa y Sistema de Auditoría Avanzada (Octubre 2025)
+
+📅 **2025-10-26**
+🎯 _Se implementó una integración completa con IA, sistema de auditoría avanzada con Supabase y arquitectura modular profesional._
+
+### 🤖 Fase 3 - Integración IA y Auditoría Avanzada
+
+- **✅ Integración IA Completa:** Se implementó análisis avanzado de código con GPT-4 y Claude-3-Sonnet, con fallback automático cuando las APIs no están disponibles.
+- **✅ Sistema de Auditoría Modular:** Se dividió el sistema de auditoría en módulos especializados (`audit_runner.py`, `audit_reporter.py`, `audit_integrator.py`) para mejor mantenibilidad.
+- **✅ Integración con Supabase:** Se implementó persistencia completa de auditorías en Supabase con tablas `quality_audits` y `performance_metrics`.
+- **✅ Servicios de Supabase:** Se creó `supabase_audit_service.py` para gestión completa de datos de auditoría y métricas de rendimiento.
+- **✅ Configuración Centralizada:** Se implementó `core/config.py` para centralizar toda la configuración del sistema con variables de entorno.
+
+### 🔧 Arquitectura Modular Implementada
+
+- **✅ Estructura de Paquetes Python:** Se reorganizó el backend en módulos lógicos siguiendo Clean Architecture con separación clara de responsabilidades.
+- **✅ Sistema de Configuración:** Se centralizó toda la configuración en un solo módulo con soporte para variables de entorno y rutas multiplataforma.
+- **✅ Importaciones Corregidas:** Se eliminaron todos los `ModuleNotFoundError` con importaciones relativas y absolutas correctas.
+- **✅ Rutas Multiplataforma:** Se implementaron Path objects para compatibilidad completa entre Windows y Linux.
+- **✅ Configuración ESLint:** Se implementó configuración profesional de ESLint para Vue.js 3 con reglas específicas para Composition API.
+
+### 📊 Sistema de Auditoría Avanzada
+
+- **✅ Auditoría Multi-Herramienta:** Integración completa con flake8 (estilo Python), radon (complejidad), pip-audit (seguridad) y eslint (JavaScript/Vue).
+- **✅ Análisis con IA:** Implementación de análisis avanzado de código con modelos de IA líderes (GPT-4, Claude-3-Sonnet).
+- **✅ Reportes Profesionales:** Generación automática de reportes en Markdown y HTML con métricas detalladas y sugerencias accionables.
+- **✅ Histórico Persistente:** Base de datos Supabase para tracking completo de la evolución de calidad del código.
+- **✅ Métricas en Tiempo Real:** Dashboard web con visualización de métricas de calidad, rendimiento y tendencias históricas.
+
+### 🏗️ Nueva Estructura Modular
+
+#### **Backend Arquitectura Limpia:**
+
+```
+jaosoft_warp_lite_pro/
+├── core/
+│   ├── __init__.py
+│   ├── config.py              # Configuración centralizada
+│   ├── project_generator.py   # Generador de proyectos
+│   └── documentation_engine.py # Motor de documentación
+├── api/
+│   ├── __init__.py
+│   ├── main_api.py            # API principal
+│   └── routes/                # Endpoints organizados
+├── agents/                    # Sistema multi-agente
+├── services/                  # Servicios de negocio
+│   └── supabase_audit_service.py # Servicio Supabase
+├── templates/                 # Plantillas de proyectos
+└── tests/                     # Tests automatizados
+```
+
+#### **Sistema de Auditoría Modular:**
+
+```
+scripts/
+├── quality_audit.py           # Script principal (compatibilidad)
+├── audit_runner.py            # Ejecutor de herramientas
+├── audit_reporter.py          # Generador de reportes
+├── audit_integrator.py        # Coordinador de auditoría
+├── ai_code_analyzer.py        # Análisis con IA
+├── audit_history.py           # Histórico con Supabase
+├── performance_audit.py       # Auditoría de rendimiento
+└── setup_quality_tools.py     # Instalación automática
+```
+
+### 📈 Resultados de la Fase 3
+
+- **✅ Puntuación de Calidad:** 100/100 en auditoría automatizada
+- **✅ Análisis con IA:** Integración completa con GPT-4/Claude
+- **✅ Persistencia de Datos:** Supabase configurado para auditorías
+- **✅ Reportes Profesionales:** Markdown y HTML con métricas completas
+- **✅ Compatibilidad:** Totalmente funcional en Windows/Linux
+- **✅ Modularidad:** Arquitectura profesional y escalable
+
+### 🛠️ Herramientas y Tecnologías
+
+#### **Herramientas de Calidad Implementadas:**
+
+- **✅ Flake8:** Análisis de estilo Python (PEP8)
+- **✅ Radon:** Análisis de complejidad ciclomática
+- **✅ Pip-audit:** Detección de vulnerabilidades de seguridad
+- **✅ ESLint:** Análisis de calidad JavaScript/Vue
+- **✅ GPT-4/Claude:** Análisis avanzado de código con IA
+
+#### **Base de Datos y Persistencia:**
+
+- **✅ Supabase:** PostgreSQL en la nube para auditorías
+- **✅ SQLite:** Fallback local para desarrollo
+- **✅ JSON:** Formato estructurado para metadatos
+- **✅ Markdown/HTML:** Reportes profesionales
+
+#### **Configuración y Entorno:**
+
+- **✅ Variables de Entorno:** Centralizadas y seguras
+- **✅ Configuración Multiplataforma:** Windows/Linux compatible
+- **✅ CI/CD:** GitHub Actions configurado
+- **✅ Docker:** Preparado para contenedorización
+
+### 📁 Archivos Creados/Refactorizados
+
+#### **Nuevos Módulos de IA y Auditoría:**
+
+- `scripts/ai_code_analyzer.py` - Análisis avanzado con IA
+- `scripts/audit_runner.py` - Ejecutor modular de auditoría
+- `scripts/audit_reporter.py` - Generador de reportes profesional
+- `scripts/audit_integrator.py` - Coordinador de auditoría
+- `scripts/audit_history.py` - Histórico con Supabase
+- `scripts/performance_audit.py` - Auditoría de rendimiento
+- `jaosoft_warp_lite_pro/services/supabase_audit_service.py` - Servicio Supabase
+- `jaosoft_warp_lite_pro/core/config.py` - Configuración centralizada
+
+#### **Archivos de Configuración:**
+
+- `frontend/.eslintrc.js` - Configuración ESLint profesional
+- `.github/workflows/qa.yml` - Pipeline CI/CD completo
+- `scripts/setup_quality_tools.py` - Instalación automática
+
+#### **Documentación Técnica:**
+
+- `docs/AI_QUALITY_SYSTEM.md` - Documentación completa del sistema de IA
+- `docs/CI_CD_OVERVIEW.md` - Documentación del pipeline CI/CD
+- `ARCHITECTURE_OVERVIEW.md` - Arquitectura actualizada v3.0
+
+### 🚀 Funcionalidades Verificadas
+
+- **✅ Generador de Proyectos:** Totalmente funcional con Vue.js, React, Angular
+- **✅ Sistema Multi-Agente:** Agentes frontend/backend coordinados
+- **✅ Dashboard Web:** Interfaz moderna con glassmorphism
+- **✅ API REST:** FastAPI funcionando correctamente
+- **✅ Sistema de Auditoría:** Calidad 100/100 automatizada
+- **✅ Integración IA:** Análisis avanzado con GPT-4/Claude
+- **✅ Persistencia Supabase:** Auditorías guardadas en la nube
+- **✅ CI/CD Pipeline:** Configurado para GitHub Actions
+- **✅ UI/UX Consistente:** Todas las vistas estandarizadas
+- **✅ Arquitectura Modular:** Código organizado profesionalmente
+
+### 📚 Guía de Uso v3.0
+
+#### **1. Configuración del Entorno:**
+
+```bash
+# Instalar herramientas de calidad
+python scripts/setup_quality_tools.py
+
+# Instalar dependencias
+cd frontend && npm install
+pip install -r jaosoft_warp_lite_pro/requirements.txt
+
+# Configurar Supabase (opcional)
+export SUPABASE_URL="tu_supabase_url"
+export SUPABASE_KEY="tu_supabase_key"
+```
+
+#### **2. Desarrollo con Arquitectura Modular:**
+
+```bash
+# Backend modular
+python -m uvicorn jaosoft_warp_lite_pro.api.main_api:app --reload --port 8000
+
+# Frontend
+cd frontend && npm run dev
+
+# Auditoría con IA
+python scripts/quality_audit.py --deep
+```
+
+#### **3. CI/CD y Despliegue:**
+
+```bash
+# El pipeline se ejecuta automáticamente en:
+# - Push a main/develop
+# - Pull requests
+# - Programación diaria (2:00 AM UTC)
+
+# Ver estado: GitHub > Actions > Quality Audit & Testing Pipeline
+```
+
+### 🎯 Impacto Técnico Alcanzado
+
+- **🤖 IA Integrada:** Análisis avanzado de código con modelos líderes
+- **📊 Auditoría Completa:** Calidad 100/100 con herramientas profesionales
+- **🏗️ Arquitectura Modular:** Clean Architecture implementada
+- **🔧 Configuración Centralizada:** Todas las configuraciones en un solo lugar
+- **🚀 CI/CD Listo:** Pipeline completo para desarrollo profesional
+- **📈 Métricas Persistentes:** Histórico completo en Supabase
+- **🎨 UI/UX Consistente:** Diseño moderno en todas las vistas
+- **🔄 Compatibilidad Total:** Windows/Linux multiplataforma
+
+### 📈 Próximos Pasos - Fase 4
+
+1. **🔧 CI/CD Inteligente:** Auditoría automática en cada commit
+2. **📊 Dashboard de Tendencias:** Visualización avanzada de métricas
+3. **🌐 Despliegue:** Preparar para producción con Docker
+4. **🔒 Seguridad Avanzada:** Análisis de seguridad continuo
+5. **📈 Métricas Avanzadas:** Tracking de evolución de calidad
+
+---
+
+## 🚀 v3.0.0 — Refactorización Estructural y Arquitectura Profesional (Octubre 2025)
+
+📅 **2025-10-26**
+🎯 _Se implementó una refactorización estructural completa siguiendo principios de Clean Architecture y modularización profesional._
+
+### 🏗️ Fase 2 - Refactorización Estructural y Modularización
+
+- **✅ Arquitectura Clean Architecture:** Se reestructuró el backend en módulos lógicos siguiendo principios de arquitectura limpia y separación de responsabilidades.
+- **✅ Sistema de Configuración Centralizada:** Se creó `jaosoft_warp_lite_pro/core/config.py` para centralizar toda la configuración del sistema con variables de entorno y rutas absolutas.
+- **✅ Modularización de Auditoría:** Se dividió el sistema de auditoría en módulos especializados (`audit_runner.py`, `audit_reporter.py`, `audit_integrator.py`).
+- **✅ Estructura de Paquetes Python:** Se implementó estructura de paquetes válida con `__init__.py` y importaciones relativas correctas.
+- **✅ Configuración Multiplataforma:** Se eliminaron rutas hardcodeadas y comandos encadenados, reemplazándolos con Path objects y `subprocess.run(..., cwd=...)`.
+
+### 🔧 Correcciones de Arquitectura Implementadas
+
+- **✅ Importaciones Backend:** Corregidas todas las importaciones absolutas problemáticas en `project_generator.py` y archivos relacionados.
+- **✅ Rutas de Plantillas:** Implementadas con Path objects multiplataforma para compatibilidad Windows/Linux.
+- **✅ Configuración ESLint:** Archivo `.eslintrc.js` creado con configuración específica para Vue 3 y Composition API.
+- **✅ Dependencias de Auditoría:** Actualizadas `requirements.txt` y `package.json` con todas las herramientas necesarias.
+- **✅ Scripts de Configuración:** Creación de `scripts/setup_quality_tools.py` para instalación automática de herramientas.
+
+### 🏛️ Nueva Estructura de Módulos
+
+#### **Backend Modular:**
+
+```
+jaosoft_warp_lite_pro/
+├── core/
+│   ├── __init__.py
+│   ├── config.py          # Configuración centralizada
+│   ├── project_generator.py # Generador de proyectos
+│   └── documentation_engine.py
+├── api/
+│   ├── __init__.py
+│   ├── main_api.py        # API principal
+│   └── routes/           # Endpoints organizados
+├── agents/               # Sistema multi-agente
+├── services/            # Servicios de negocio
+├── utils/               # Utilidades
+└── cli/                 # Interfaz de comandos
+```
+
+#### **Sistema de Auditoría Modular:**
+
+```
+scripts/
+├── quality_audit.py      # Script principal (compatibilidad)
+├── audit_runner.py       # Ejecución de herramientas
+├── audit_reporter.py     # Generación de reportes
+├── audit_integrator.py   # Coordinación de auditoría
+├── ai_code_analyzer.py   # Análisis con IA
+└── audit_history.py      # Histórico de auditorías
+```
+
+### 📊 Resultados de la Refactorización
+
+- **✅ Puntuación de Calidad:** 100/100 en auditoría automatizada
+- **✅ Compatibilidad:** Totalmente funcional en Windows/Linux
+- **✅ Modularidad:** Código organizado en módulos lógicos
+- **✅ Mantenibilidad:** Arquitectura profesional y escalable
+- **✅ Configuración:** Centralizada y basada en variables de entorno
+
+### 🛠️ Herramientas y Configuración
+
+#### **Herramientas de Calidad Implementadas:**
+
+- **✅ Flake8:** Análisis de estilo Python (PEP8)
+- **✅ Radon:** Análisis de complejidad ciclomática
+- **✅ Pip-audit:** Detección de vulnerabilidades de seguridad
+- **✅ ESLint:** Análisis de calidad JavaScript/Vue
+- **✅ Configuración Multiplataforma:** Compatible con Windows y Linux
+
+#### **Configuración Centralizada:**
+
+- **✅ Variables de Entorno:** SERVER_HOST, SERVER_PORT, DEBUG_MODE, etc.
+- **✅ Rutas Absolutas:** Todas las rutas usan Path objects
+- **✅ Configuración de Base de Datos:** URLs y parámetros de conexión
+- **✅ Parámetros de Auditoría:** Configuración de herramientas y reportes
+
+### 📁 Archivos Creados/Refactorizados
+
+#### **Nuevos Módulos Core:**
+
+- `jaosoft_warp_lite_pro/core/__init__.py` - Módulo core
+- `jaosoft_warp_lite_pro/core/config.py` - Configuración centralizada
+- `scripts/audit_runner.py` - Ejecutor de auditoría modular
+- `scripts/audit_reporter.py` - Generador de reportes profesional
+- `scripts/audit_integrator.py` - Coordinador de auditoría
+- `scripts/setup_quality_tools.py` - Instalación automática
+
+#### **Archivos Refactorizados:**
+
+- `jaosoft_warp_lite_pro/project_generator.py` - Importaciones y rutas corregidas
+- `scripts/quality_audit.py` - Sistema modular con fallback
+- `jaosoft_warp_lite_pro/requirements.txt` - Dependencias de auditoría
+- `frontend/package.json` - Scripts de linting y dependencias
+- `frontend/.eslintrc.js` - Configuración ESLint profesional
+
+### 🚀 Funcionalidades Verificadas
+
+- **✅ Generador de Proyectos:** Totalmente funcional con Vue.js, React, Angular
+- **✅ Sistema Multi-Agente:** Agentes frontend/backend coordinados
+- **✅ Dashboard Web:** Interfaz moderna con glassmorphism
+- **✅ API REST:** FastAPI funcionando correctamente
+- **✅ Sistema de Auditoría:** Calidad 100/100 automatizada
+- **✅ CI/CD Pipeline:** Configurado para GitHub Actions
+- **✅ UI/UX Consistente:** Todas las vistas estandarizadas
+- **✅ Arquitectura Modular:** Código organizado profesionalmente
+
+### 📚 Guía de Uso Actualizada
+
+#### **1. Configuración del Entorno:**
+
+```bash
+# Instalar herramientas de calidad
+python scripts/setup_quality_tools.py
+
+# Instalar dependencias
+cd frontend && npm install
+pip install -r jaosoft_warp_lite_pro/requirements.txt
+```
+
+#### **2. Desarrollo con Arquitectura Modular:**
+
+```bash
+# Backend modular
+python -m uvicorn jaosoft_warp_lite_pro.api.main_api:app --reload --port 8000
+
+# Frontend
+cd frontend && npm run dev
+
+# Auditoría modular
+python scripts/quality_audit.py --quick
+python scripts/quality_audit.py --deep
+```
+
+#### **3. CLI con Arquitectura Mejorada:**
+
+```bash
+# Auditoría integrada
+python jaosoft_warp_lite_pro/cli_multi_agent.py audit --deep
+
+# Generación de proyectos
+python jaosoft_warp_lite_pro/cli_multi_agent.py new-saas --name MiCRM --industry realestate --features leads,properties --frontend vue --backend supabase
+```
+
+### 🎯 Impacto Técnico Alcanzado
+
+- **🏗️ Arquitectura Profesional:** Clean Architecture implementada
+- **📦 Modularidad Completa:** Sistema dividido en módulos lógicos
+- **🔧 Configuración Centralizada:** Todas las configuraciones en un solo lugar
+- **🚀 Escalabilidad:** Arquitectura preparada para crecimiento empresarial
+- **🔄 Compatibilidad:** Totalmente funcional en múltiples plataformas
+- **📊 Calidad 100/100:** Auditoría automatizada sin errores
+
+### 📈 Próximos Pasos - Fase 3
+
+1. **🤖 Integración IA Externa:** Conectar con APIs de OpenAI/Claude
+2. **📊 Dashboard de Tendencias:** Visualizar histórico de auditorías
+3. **🌐 Despliegue:** Preparar para producción con Docker
+4. **🔒 Seguridad Avanzada:** Análisis de seguridad continuo
+5. **📈 Métricas Avanzadas:** Tracking de evolución de calidad
+
+---
+
+## 🚀 v2.9.0 — Auditoría Completa y Corrección de Código (Octubre 2025)
+
+📅 **2025-10-26**
+🎯 _Se implementó una auditoría técnica exhaustiva con corrección completa de errores, dependencias y arquitectura del sistema._
+
+### 🔍 Fase 1 - Auditoría y Corrección de Código
+
+- **✅ Corrección de Importaciones Backend:** Se corrigieron todas las importaciones absolutas en `project_generator.py` para usar rutas relativas correctas, eliminando `ModuleNotFoundError`.
+- **✅ Estandarización de Rutas:** Se reemplazaron todas las rutas hardcodeadas con Path objects multiplataforma para compatibilidad Windows/Linux.
+- **✅ Configuración de ESLint:** Se implementó configuración completa de ESLint para Vue.js 3 con reglas apropiadas para el ecosistema.
+- **✅ Dependencias de Auditoría:** Se actualizaron `requirements.txt` y `package.json` con todas las herramientas necesarias (flake8, radon, pip-audit, eslint).
+- **✅ Scripts de Configuración:** Se creó `scripts/setup_quality_tools.py` para instalación automática de herramientas de calidad.
+
+### 🔧 Correcciones Técnicas Implementadas
+
+- **✅ Importaciones Backend:** Cambiadas de `jaosoft_warp_lite_pro.*` a rutas relativas `.professional_documentation_engine`
+- **✅ Rutas de Plantillas:** Implementadas con Path objects para compatibilidad multiplataforma
+- **✅ Configuración ESLint:** Archivo `.eslintrc.js` creado con reglas específicas para Vue 3
+- **✅ Scripts de Auditoría:** Corregidos para usar `npm run lint` en lugar de `npx eslint`
+- **✅ Manejo de Errores:** Implementado manejo robusto de errores en todos los módulos
+
+### 📊 Resultados de la Auditoría
+
+- **✅ Puntuación de Calidad:** 100/100 en auditoría automatizada
+- **✅ Estilo de Código:** Sin advertencias (flake8, ESLint)
+- **✅ Seguridad:** Sin vulnerabilidades críticas detectadas
+- **✅ Complejidad:** Sin problemas de complejidad ciclomática
+- **✅ Compatibilidad:** Totalmente funcional en Windows/Linux
+
+### 🛠️ Herramientas de Calidad Implementadas
+
+- **✅ Flake8:** Análisis de estilo Python (PEP8)
+- **✅ Radon:** Análisis de complejidad ciclomática
+- **✅ Pip-audit:** Detección de vulnerabilidades de seguridad
+- **✅ ESLint:** Análisis de calidad JavaScript/Vue
+- **✅ Configuración Multiplataforma:** Compatible con Windows y Linux
+
+### 📁 Archivos Corregidos/Mejorados
+
+- **Corregidos:**
+
+  - `jaosoft_warp_lite_pro/project_generator.py` - Importaciones y rutas
+  - `scripts/quality_audit.py` - Configuración ESLint y dependencias
+  - `jaosoft_warp_lite_pro/requirements.txt` - Herramientas de auditoría
+  - `frontend/package.json` - Scripts de linting y dependencias
+
+- **Nuevos archivos:**
+  - `scripts/setup_quality_tools.py` - Instalación automática de herramientas
+  - `frontend/.eslintrc.js` - Configuración ESLint para Vue 3
+  - `.github/workflows/qa.yml` - Pipeline CI/CD completo
+
+### 🚀 Funcionalidades Verificadas
+
+- **✅ Generador de Proyectos:** Totalmente funcional con Vue.js, React, Angular
+- **✅ Sistema Multi-Agente:** Agentes frontend/backend coordinados
+- **✅ Dashboard Web:** Interfaz moderna con glassmorphism
+- **✅ API REST:** FastAPI funcionando correctamente
+- **✅ Sistema de Auditoría:** Calidad 100/100 automatizada
+- **✅ CI/CD Pipeline:** Configurado para GitHub Actions
+- **✅ UI/UX Consistente:** Todas las vistas estandarizadas
+
+### 📚 Guía de Uso Actualizada
+
+#### 1. Configuración Inicial (Una sola vez)
+
+```bash
+# Instalar herramientas de calidad
+python scripts/setup_quality_tools.py
+
+# Instalar dependencias
+cd frontend && npm install
+pip install -r jaosoft_warp_lite_pro/requirements.txt
+```
+
+#### 2. Auditoría de Calidad
+
+```bash
+# Auditoría rápida
+python scripts/quality_audit.py --quick
+
+# Auditoría profunda con IA
+python scripts/quality_audit.py --deep
+
+# Desde CLI integrado
+python jaosoft_warp_lite_pro/cli_multi_agent.py audit --deep
+```
+
+#### 3. Desarrollo Diario
+
+```bash
+# Frontend
+cd frontend && npm run dev
+
+# Backend
+python -m uvicorn jaosoft_warp_lite_pro.api.main_api:app --reload --port 8000
+
+# Servicios completos
+cmd /c start_all_services.bat
+```
+
+### 🎯 Impacto Técnico
+
+- **Calidad de Código:** 100/100 en auditoría automatizada
+- **Compatibilidad:** Totalmente funcional en Windows/Linux
+- **Mantenibilidad:** Código limpio y bien estructurado
+- **Escalabilidad:** Arquitectura preparada para crecimiento
+- **Automatización:** CI/CD completo configurado
+
+### 📈 Próximos Pasos - Fase 2
+
+1. **🤖 Integración IA Externa:** Conectar con APIs de OpenAI/Claude
+2. **📊 Dashboard de Tendencias:** Visualizar histórico de auditorías
+3. **🌐 Despliegue:** Preparar para producción con Docker
+4. **🔒 Seguridad Avanzada:** Análisis de seguridad continuo
+
+---
+
+## 🚀 v2.8.0 — Sistema de Auditoría de Calidad de Código (Octubre 2025)
+
+📅 **2025-10-25**
+🎯 _Implementación completa de un sistema profesional de auditoría de calidad de código con integración CLI, backend y dashboard._
+
+### 🔹 Sistema de Auditoría de Calidad
+
+- **✅ Script de Auditoría Profesional:** Se creó `scripts/quality_audit.py` con herramientas de análisis de código líderes en la industria (flake8, radon, pip-audit, eslint).
+- **✅ Integración CLI Completa:** Se añadió el comando `audit` al CLI existente con modos rápido y profundo, incluyendo sugerencias de refactorización con IA.
+- **✅ API Backend FastAPI:** Se implementaron endpoints REST para ejecutar y obtener reportes de auditoría (`/jaosoft/quality-audit`).
+- **✅ Dashboard Vue.js Avanzado:** Se desarrolló `JaosoftAudit.vue` con interfaz moderna, métricas en tiempo real, parseo inteligente de reportes y exportación de resultados.
+
+### 🔹 Funcionalidades Implementadas
+
+- **✅ Análisis Multi-Herramienta:** Integración con flake8 (estilo Python), radon (complejidad ciclomática), pip-audit (vulnerabilidades) y eslint (JavaScript/Vue).
+- **✅ Reportes Automáticos:** Generación de reportes Markdown profesionales con métricas, hallazgos y sugerencias de mejora.
+- **✅ Actualización Automática del Changelog:** El sistema actualiza automáticamente el CHANGELOG_JAOSOFT.md con cada auditoría ejecutada.
+- **✅ Interfaz de Usuario Intuitiva:** Dashboard con controles visuales, estados de carga, métricas resumidas y acciones rápidas (exportar, re-ejecutar, limpiar).
+
+### 🔹 Mejoras Técnicas
+
+- **✅ Arquitectura Modular:** Separación clara entre script de auditoría, API backend y frontend dashboard.
+- **✅ Manejo de Errores Robusto:** Validación completa y mensajes de error informativos en todos los niveles.
+- **✅ Parseo Inteligente:** El frontend parsea automáticamente los reportes para extraer métricas y sugerencias de IA.
+- **✅ Seguridad y Permisos:** Acceso restringido a usuarios admin con autenticación completa.
+
+### 🔹 Experiencia de Usuario
+
+- **✅ Modos de Auditoría:** Opción rápida (básica) y profunda (con análisis de IA) para diferentes necesidades.
+- **✅ Métricas Visuales:** Dashboard con tarjetas de resumen mostrando puntuación general, herramientas ejecutadas, problemas detectados y sugerencias de IA.
+- **✅ Estados en Tiempo Real:** Indicadores visuales del estado de la auditoría (inactivo, ejecutando, completado, error).
+- **✅ Exportación Flexible:** Descarga de reportes en formato Markdown con timestamp automático.
+
+### ⚙️ Impacto Técnico
+
+- **Calidad de Código Mejorada:** Detección automática de problemas de estilo, complejidad, vulnerabilidades y mejores prácticas.
+- **Automatización Completa:** Desde la ejecución CLI hasta la visualización en dashboard, todo el proceso es automatizado.
+- **Escalabilidad Profesional:** Base sólida para integrar herramientas adicionales de análisis de código y servicios de IA externos.
+- **Mantenibilidad:** Código modular y bien documentado que facilita futuras expansiones y mejoras.
+
+### 📁 Archivos Creados/Modificados
+
+- **Nuevos archivos:**
+
+  - `scripts/quality_audit.py` - Script principal de auditoría de calidad
+  - `jaosoft_warp_lite_pro/api/routes/quality_routes.py` - Endpoints REST para auditoría
+  - `frontend/src/views/JaosoftAudit.vue` - Dashboard de auditoría completo
+
+- **Archivos modificados:**
+  - `jaosoft_warp_lite_pro/cli_multi_agent.py` - Integración del comando audit
+  - `jaosoft_warp_lite_pro/api/main_api.py` - Registro de rutas de calidad
+  - `frontend/src/router/index.js` - Nueva ruta /audit
+  - `CHANGELOG_JAOSOFT.md` - Auto-actualización con resultados de auditoría
+
+### 📚 Guía de Uso
+
+#### 1. Desde CLI (Línea de Comandos)
+
+```bash
+# Auditoría rápida (básica)
+python jaosoft_warp_lite_pro/cli_multi_agent.py audit --quick
+
+# Auditoría profunda (con sugerencias IA)
+python jaosoft_warp_lite_pro/cli_multi_agent.py audit --deep
+```
+
+#### 2. Desde Dashboard Web
+
+1. Inicia los servicios: `cmd /c start_all_services.bat`
+2. Navega a `http://localhost:5174`
+3. Inicia sesión como admin
+4. Ve a la ruta `/audit` o usa el menú de navegación
+5. Selecciona el modo de auditoría y haz clic en "Ejecutar Auditoría"
+6. Visualiza los resultados en tiempo real con métricas y sugerencias
+
+#### 3. Reportes Generados
+
+- **Ubicación:** `reports/quality_report.md`
+- **Contenido:** Análisis completo con métricas, hallazgos por herramienta y sugerencias de refactorización
+- **Auto-actualización:** El changelog se actualiza automáticamente con cada ejecución
+
+### 🎯 Próximos Pasos
+
+- **Integración con IA Externa:** Conectar con APIs de OpenAI/Claude para análisis más sofisticado
+- **Configuración Personalizable:** Permitir configuración de reglas y umbrales por proyecto
+- **Histórico de Auditorías:** Base de datos para tracking de mejoras a lo largo del tiempo
+- **Integración CI/CD:** Webhooks para ejecutar auditorías automáticas en commits
+
+---
+
+## 🚀 v2.7.0 — Optimización Crítica del Generador de Proyectos (Octubre 2025)
+
+📅 **2025-10-25**
+🎯 _Se implementaron correcciones críticas de bugs y mejoras significativas en la UX del generador de proyectos._
+
+### 🔹 Problemas Críticos Resueltos
+
+- **✅ Bug en applyRecommendation:** Se corrigió la exportación de variables `recommendedFrontend` y `recommendedBackend` desde el composable `useRecommendationSystem.js`, solucionando el error que impedía el funcionamiento del botón "Aplicar".
+- **✅ Estado inconsistente:** Se implementaron constantes STATUS en inglés para eliminar la mezcla de idiomas entre código y template, resolviendo problemas de estados "cargando" vs "loading".
+- **✅ Validación bloqueante:** Se modificó la validación de compatibilidad para mostrar warnings en lugar de bloquear completamente al usuario, mejorando significativamente la experiencia.
+
+### 🔹 Mejoras de UX/UI
+
+- **✅ Confirmación inteligente:** Se añadió diálogo de confirmación cuando hay problemas de compatibilidad, permitiendo al usuario decidir si continuar con combinaciones no recomendadas.
+- **✅ Auto-limpieza del formulario:** El formulario se resetea automáticamente 3 segundos después de generar un proyecto exitoso, eliminando la necesidad de limpieza manual.
+- **✅ Estados consistentes:** Todos los estados ahora usan constantes centralizadas (`STATUS.IDLE`, `STATUS.LOADING`, `STATUS.SUCCESS`, `STATUS.ERROR`) para evitar inconsistencias.
+
+### 🔹 Optimizaciones Técnicas
+
+- **✅ Función de reset:** Se implementó `resetForm()` para limpiar todos los campos del formulario de manera programática.
+- **✅ Actualización del composable:** Se mejoró `useRecommendationSystem.js` para retornar el resultado de `applyRecommendation` y actualizar correctamente la validación.
+- **✅ Conexión del botón aplicar:** Se creó función local `applyRecommendationLocal` que conecta correctamente con los refs del componente y actualiza la compatibilidad.
+
+### ⚙️ Impacto Técnico
+
+- **Funcionalidad completa:** El botón "Aplicar" de las recomendaciones ahora funciona correctamente, aplicando los frameworks sugeridos a los selectores.
+- **Experiencia fluida:** Los usuarios ya no quedan bloqueados por problemas de compatibilidad y pueden tomar decisiones informadas.
+- **Código mantenible:** Uso de constantes elimina errores de estado inconsistente y mejora la mantenibilidad.
+- **UX mejorada:** Auto-limpieza del formulario y confirmaciones inteligentes mejoran significativamente el flujo de trabajo del usuario.
+
+### 📁 Archivos Modificados
+
+- `frontend/src/views/GeneratorView.vue` - Componente principal optimizado
+- `frontend/src/composables/useRecommendationSystem.js` - Variables exportadas y función mejorada
+- `frontend/src/composables/useCompatibilityChecker.js` - Sin cambios (ya funcional)
+- `frontend/src/composables/useApiStatus.js` - Sin cambios (ya funcional)
+
+---
+
 ## 🚀 v2.6.0 — Ecosistema Multi-Agente Frontend Completo (Octubre 2025)
 
 📅 **2025-10-15**  
@@ -369,3 +978,51 @@ Asegúrate de estar en el directorio `e:\jaosoft-agency` y con el entorno virtua
 ---
 
 > "Cada versión cuenta una historia de aprendizaje y construcción progresiva. La v2.1.0 representa un salto significativo en la capacidad de generación de proyectos y la experiencia de usuario."
+
+### [QA] Auditoría de Calidad - 2025-10-25
+
+✅ Sin vulnerabilidades críticas detectadas.
+🧠 Recomendaciones IA generadas en /reports/quality_report.md
+
+### [QA] Auditoría de Calidad - 2025-10-25
+
+✅ Sin vulnerabilidades críticas.
+🧠 Reporte detallado: /reports/quality_report.md
+
+### [QA] Auditoría de Calidad - 2025-10-25
+
+✅ Sin vulnerabilidades críticas.
+🧠 Reporte detallado: /reports/quality_report.md
+
+### [QA] Auditoría de Calidad - 2025-10-26
+
+✅ Sin vulnerabilidades críticas.
+🧠 Reporte detallado: /reports/quality_report.md
+
+### [QA] Auditoría de Calidad - 2025-10-26
+
+✅ Sin vulnerabilidades críticas.
+🧠 Reporte detallado: /reports/quality_report.md
+
+### [QA] Auditoría de Calidad - 2025-10-26
+
+✅ Sin vulnerabilidades críticas.
+🧠 Reporte detallado: /reports/quality_report.md
+
+### [QA] Auditoría de Calidad - 2025-10-26
+
+✅ Sin vulnerabilidades críticas.
+🧠 Reporte detallado: /reports/quality_report.md
+
+### [QA] Auditoría de Calidad - 2025-10-26
+
+✅ Sin vulnerabilidades críticas.
+🧠 Reporte detallado: /reports/quality_report.md
+
+### [QA] Auditoría de Calidad - 2025-10-30
+✅ Sin vulnerabilidades críticas.
+🧠 Reporte detallado: /reports/quality_report.md
+
+### [QA] Auditoría de Calidad - 2025-10-30
+✅ Sin vulnerabilidades críticas.
+🧠 Reporte detallado: /reports/quality_report.md

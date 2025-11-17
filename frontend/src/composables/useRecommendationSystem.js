@@ -104,13 +104,20 @@ export function useRecommendationSystem() {
       frontendRef.value = recommendedFrontend.value;
       backendRef.value = recommendedBackend.value;
       recommendation.value = "Recomendación aplicada.";
+      return {
+        frontend: recommendedFrontend.value,
+        backend: recommendedBackend.value,
+      };
     } else {
       recommendation.value = "No hay una recomendación para aplicar.";
+      return null;
     }
   };
 
   return {
     recommendation,
+    recommendedFrontend,
+    recommendedBackend,
     updateRecommendation,
     applyRecommendation,
   };
